@@ -15,6 +15,11 @@ copyButton.addEventListener("click", async () => {
     await navigator.clipboard.writeText(command.textContent.trim());
     copyStatus.textContent = "copied";
   } catch {
-    copyStatus.textContent = "copy failed; select the command manually";
+    const range = document.createRange();
+    range.selectNodeContents(command);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyStatus.textContent = "selected; press Ctrl+C";
   }
 });
