@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>VOIDAI // PQ Transport Status</title>
+  <meta name="description" content="Verified hybrid post-quantum TLS status for VOIDAI and related endpoints.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grid" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="https://github.com/jvoidial/voidai-pq-status">
+      <span class="mark">V//</span>
+      <span>VOIDAI <b>PQ STATUS</b></span>
+    </a>
+    <span class="pill"><span class="dot"></span> HYBRID TLS VERIFIED</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">POST-QUANTUM TRANSPORT / 2026-12-03</p>
+      <h1>Hybrid post-quantum transport, <span>verified.</span></h1>
+      <p class="lede">
+        This static page is hosted on GitHub Pages. It records server-side
+        <code>OpenSSL 3.5</code> probes of the TLS groups actually negotiated by
+        each endpoint. Browser JavaScript cannot read the negotiated group, so
+        every value below comes from the probe command, not from the page.
+      </p>
+      <div class="stats">
+        <div><strong>7</strong><span>hybrid verified</span></div>
+        <div><strong>3</strong><span>classical / vendor-bound</span></div>
+        <div><strong>1</strong><span>parked hostname</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Endpoint matrix</h2>
+        <span class="mono">X25519MLKEM768</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Endpoint</th><th>Owner</th><th>TLS group</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">void-ai-proxy.jacoboliverrevellangel.workers.dev</td><td>VOIDAI Worker</td><td class="mono">X25519MLKEM768</td><td><span class="tag ok">HYBRID</span></td></tr>
+            <tr><td class="mono">wtyksmoqeehmbcqwedkc.supabase.co</td><td>Supabase</td><td class="mono">X25519MLKEM768</td><td><span class="tag ok">HYBRID</span></td></tr>
+            <tr><td class="mono">voidai.app</td><td>Cloudflare</td><td class="mono">X25519MLKEM768</td><td><span class="tag ok">HYBRID</span></td></tr>
+            <tr><td class="mono">jvoidial.github.io</td><td>GitHub Pages</td><td class="mono">X25519MLKEM768</td><td><span class="tag ok">HYBRID</span></td></tr>
+            <tr><td class="mono">mainnet.base.org</td><td>Base RPC</td><td class="mono">X25519MLKEM768</td><td><span class="tag ok">HYBRID</span></td></tr>
+            <tr><td class="mono">api.dexscreener.com</td><td>DEX Screener</td><td class="mono">X25519MLKEM768</td><td><span class="tag ok">HYBRID</span></td></tr>
+            <tr><td class="mono">api.gopluslabs.io</td><td>GoPlus</td><td class="mono">X25519MLKEM768</td><td><span class="tag ok">HYBRID</span></td></tr>
+            <tr><td class="mono">api.geckoterminal.com</td><td>GeckoTerminal</td><td class="mono">X25519MLKEM768</td><td><span class="tag ok">HYBRID</span></td></tr>
+            <tr><td class="mono">phb-api-production.up.railway.app</td><td>Railway origin</td><td class="mono">classical TLS 1.3</td><td><span class="tag bad">NO HYBRID</span></td></tr>
+            <tr><td class="mono">api.stripe.com</td><td>Stripe</td><td class="mono">classical TLS 1.3</td><td><span class="tag warn">VENDOR</span></td></tr>
+            <tr><td class="mono">api.github.com</td><td>GitHub API</td><td class="mono">classical TLS 1.3</td><td><span class="tag warn">VENDOR</span></td></tr>
+            <tr><td class="mono">api.voidapp.com</td><td>Parked / Hugedomains</td><td class="mono">n/a</td><td><span class="tag bad">NOT YOURS</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">
+        “No hybrid” means forcing <code>-groups X25519MLKEM768</code> failed or
+        the endpoint was not yours to change. It does not mean the endpoint is
+        broken; it means the transport is classical TLS.
+      </p>
+    </section>
+
+    <section class="split">
+      <article class="panel">
+        <h2>What this proves</h2>
+        <ul class="checks">
+          <li>Client-to-edge key exchange uses both X25519 and ML-KEM-768 on verified hosts.</li>
+          <li>An attacker would need to break both classical and post-quantum components.</li>
+          <li>The checks are repeatable, public, and independent of this page's claims.</li>
+          <li>GitHub Pages itself is a free, hybrid-capable static host.</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h2>What this does not prove</h2>
+        <ul class="crosses">
+          <li>No application-level PQC is shipped. No Kyber/Dilithium code is home-rolled.</li>
+          <li>Certificate signatures are still classical (ECDSA/RSA); public CAs do not issue PQ certs.</li>
+          <li>Ethereum <code>secp256k1</code> and Android RSA-2048 signing are protocol-bound.</li>
+          <li>A static GitHub Pages site cannot proxy an API or change Railway's TLS group.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Crypto agility</h2>
+        <span class="mono">partial / honest</span>
+      </div>
+      <div class="cards">
+        <div class="card"><b>VOIDAI</b><p>Constant-time gate comparison, byte-safe <code>hmac.compare_digest</code>, documented PQC path, repeatable TLS check.</p></div>
+        <div class="card"><b>PIDX</b><p>CSPRNG seeds and pinned <code>ethers</code> 6.17.0 with Subresource Integrity.</p></div>
+        <div class="card"><b>Al-Void</b><p>Required 32+ character JWT secret, HS256 pinned, bcrypt cost 12.</p></div>
+        <div class="card"><b>AI-Void</b><p>Web Crypto CSPRNG for stream keys and mock verification codes.</p></div>
+        <div class="card"><b>Protocol-bound</b><p>Ethereum wallets and APK signing cannot move to PQ unilaterally without breaking compatibility.</p></div>
+        <div class="card"><b>Not claimed</b><p>No repository has PQ signatures or KEMs in application code.</p></div>
+      </div>
+    </section>
+
+    <section class="split">
+      <article class="panel">
+        <h2>Browser CSPRNG check</h2>
+        <p class="fine">This uses <code>crypto.getRandomValues</code>. It proves the page can use a CSPRNG; it is not post-quantum cryptography.</p>
+        <button id="random-btn" type="button">Generate 32 random bytes</button>
+        <output id="random-out" class="mono output">press the button</output>
+      </article>
+      <article class="panel">
+        <h2>Run the TLS check</h2>
+        <p class="fine">Requires OpenSSL 3.5+ and Python 3.</p>
+        <pre id="cmd" class="mono">python3 scripts/check_tls_pq.py</pre>
+        <button id="copy-btn" type="button">Copy command</button>
+        <span id="copy-status" class="fine" role="status"></span>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>VOIDAI is GPL-2.0-or-later. No secrets, gate keys, or Supabase tokens are present in this page.</p>
+    <p>
+      <a href="https://github.com/jvoidial/void-ai-apk/blob/main/docs/PQC.md">docs/PQC.md</a>
+      <span>·</span>
+      <a href="https://github.com/jvoidial/void-ai-apk/blob/main/scripts/check_tls_pq.py">check_tls_pq.py</a>
+      <span>·</span>
+      <a href="https://github.com/jvoidial/voidai-pq-status">source</a>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
